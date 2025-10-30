@@ -1,0 +1,82 @@
+﻿@page
+@model PortfolioSite.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section id="home" class="hero container">
+    <h1>Hi — I'm Kishan 👋</h1>
+    <p>Web developer — ASP.NET • C# • HTML • CSS • JS</p>
+    <a class="cta" href="#projects">See my work</a>
+</section>
+
+<section id="about" class="container about">
+    <h2>About Me</h2>
+    <p>I build web applications and enjoy turning ideas into reality. I specialize in ASP.NET and full-stack projects.</p>
+</section>
+
+<section id="projects" class="container projects">
+    <h2>Projects</h2>
+    <div class="gallery">
+        <div class="card">
+            <img src="~/images/project1.jpg" alt="Project 1" />
+            <div class="overlay">
+                <h3>Expense Tracker</h3>
+                <p>Simple expense manager with charts.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="~/images/project2.jpg" alt="Project 2" />
+            <div class="overlay">
+                <h3>Portfolio Site</h3>
+                <p>This site — single page & responsive.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="~/images/project3.jpg" alt="Project 3" />
+            <div class="overlay">
+                <h3>Weather Dashboard</h3>
+                <p>Real-time weather UI prototype.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials" class="container testimonials">
+    <h2>Testimonials</h2>
+    <blockquote>
+        <p>"Kishan delivered ahead of schedule and with great communication."</p>
+        <cite>— Satisfied Client</cite>
+    </blockquote>
+    <blockquote>
+        <p>"Great problem solver and clean code."</p>
+        <cite>— Team Lead</cite>
+    </blockquote>
+</section>
+
+<section id="contact" class="container contact">
+    <h2>Contact Me</h2>
+
+    @if (Model.SuccessMessage != null)
+    {
+        <div class="success">@Model.SuccessMessage</div>
+    }
+
+    <form method="post" asp-page-handler="Contact">
+        <div class="form-row">
+            <label>Name</label>
+            <input asp-for="ContactInput.Name" required />
+        </div>
+        <div class="form-row">
+            <label>Email</label>
+            <input asp-for="ContactInput.Email" type="email" required />
+        </div>
+        <div class="form-row">
+            <label>Message</label>
+            <textarea asp-for="ContactInput.Message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
